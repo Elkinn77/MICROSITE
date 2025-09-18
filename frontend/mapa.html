@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestras Sedes</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <style>
+    #map {
+      height: 500px;
+      border-radius: 12px;
+      margin: 20px auto;
+      width: 90%;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+    }
+    .popup-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 220px;
+    }
+    .popup-container img {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .popup-info {
+      flex: 1;
+    }
+    .popup-title {
+      font-weight: bold;
+      font-size: 1rem;
+      color: #00c6ff;
+    }
+    .popup-desc {
+      font-size: 0.85rem;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nuestras Sedes Gaming</h1>
+  </header>
+
+  <section>
+    <div id="map"></div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Inicializamos el mapa en Bogotá
+    var map = L.map('map').setView([4.60971, -74.08175], 12);
+
+    // Capa de mapa
+    L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Sedes con imágenes y descripciones
+    var sedes = [
+      {
+        nombre: "Sede Chapinero",
+        coords: [4.6486, -74.0656],
+        desc: "Zona central con venta de consolas, periféricos y asesoría en gaming.",
+        img: "images/logo.png"
+      },
+      {
+        nombre: "Sede Suba",
+        coords: [4.7431, -74.0829],
+        desc: "Reparaciones rápidas de PCs gamer y laptops. Zona de pruebas VR.",
+        img: "images/logo.png"
+      },
+      {
+        nombre: "Sede Kennedy",
+        coords: [4.6280, -74.1667],
+        desc: "Taller de mantenimiento + tienda de accesorios económicos.",
+        img: "images/logo.png"
+      },
+      {
+        nombre: "Sede Usaquén",
+        coords: [4.6966, -74.0301],
+        desc: "Zona premium: PC armadas a la medida, hardware de alta gama.",
+        img: "images/logo.png"
+      },
+      {
+        nombre: "Sede Centro",
+        coords: [4.6097, -74.0817],
+        desc: "Sucursal principal, eventos gaming y lanzamientos exclusivos.",
+        img: "images/logo.png"
+      }
+    ];
+
+    // Mostrar pines con popups estilizados
+    sedes.forEach(function(sede) {
+      L.marker(sede.coords).addTo(map)
+        .bindPopup(
+          "<div class='popup-container'>" +
+            "<img src='" + sede.img + "' alt='" + sede.nombre + "'>" +
+            "<div class='popup-info'>" +
+              "<span class='popup-title'>" + sede.nombre + "</span><br>" +
+              "<span class='popup-desc'>" + sede.desc + "</span>" +
+            "</div>" +
+          "</div>"
+        );
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IA - Recomendador de Juegos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Pequeño estilo local para que se vea bien por defecto */
+    body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin: 24px; background:#f7f8fa; color:#111; }
+    .card { background:#fff; padding:18px; border-radius:10px; box-shadow:0 6px 18px rgba(17,17,17,0.06); max-width:920px; margin:0 auto; }
+    h1 { margin:0 0 12px 0; font-size:22px; }
+    .controls { display:flex; gap:8px; margin-bottom:12px; }
+    input[type="text"]{ flex:1; padding:10px 12px; border-radius:8px; border:1px solid #ddd; font-size:15px; }
+    button { padding:10px 14px; border-radius:8px; border:0; background:#2563eb; color:#fff; cursor:pointer; }
+    #sugerencias { font-size:13px; color:#555; margin-bottom:12px; }
+    #resultado { margin-top:14px; }
+    .titulo { font-weight:700; margin-bottom:6px; font-size:18px; }
+    .descripcion { margin-bottom:8px; color:#333; }
+    .media { display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+    .thumb { max-width:200px; border-radius:6px; box-shadow:0 4px 12px rgba(0,0,0,0.06); }
+    iframe { width:560px; height:315px; border:0; border-radius:6px; }
+    @media (max-width:700px){ iframe{ width:100%; height:220px;} .media{flex-direction:column;} .thumb{max-width:100%} }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🤖 Recomendador IA</h1>
+    <p>Escribe una palabra que describa lo que buscas (ej: <strong>acción</strong>, <strong>aventura</strong>, <strong>creativo</strong>, <strong>deportes</strong>, <strong>shooter</strong>, <strong>battle royale</strong>)</p>
+
+    <div class="controls">
+      <input id="interes" type="text" placeholder="Ej: aventura, shooter, futbol..." />
+      <button id="btnBuscar">Buscar</button>
+    </div>
+
+    <div id="sugerencias">Sugerencias: <em>aventura, rpg, creativo, shooter, battle royale, deportes</em></div>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script src="js/ia.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle del Videojuego</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+      color: #f4f4f4;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #111;
+      padding: 15px 30px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #00ffcc;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+    }
+
+    .game-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .game-header img {
+      width: 280px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.7);
+    }
+
+    .game-info {
+      flex: 1;
+    }
+
+    .game-info h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      color: #ffcc00;
+    }
+
+    .game-info p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 450px;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 25px;
+      background: #00ffcc;
+      color: #111;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .back-link:hover {
+      background: #ffcc00;
+      color: #111;
+    }
+  </style>
+</head>
+<body>
+  <header>🎮 Detalle del Videojuego</header>
+
+  <div class="container">
+    <div class="game-header">
+      <img id="gameImage" src="" alt="Imagen del videojuego">
+      <div class="game-info">
+        <h2 id="gameTitle"></h2>
+        <p id="gameDescription"></p>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <iframe id="gameVideo" src="" allowfullscreen></iframe>
+    </div>
+
+    <a href="index.html" class="back-link">⬅ Volver al catálogo</a>
+  </div>
+
+  <script>
+    async function loadGameDetail() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+
+      const response = await fetch(`http://127.0.0.1:8000/videojuegos/${id}`);
+      const game = await response.json();
+
+      document.getElementById("gameTitle").textContent = game.titulo;
+      document.getElementById("gameDescription").textContent = game.long_desc;
+      document.getElementById("gameImage").src = game.imagen;
+      document.getElementById("gameVideo").src = game.video_url;
+    }
+
+    loadGameDetail();
+  </script>
+</body>
+</html>

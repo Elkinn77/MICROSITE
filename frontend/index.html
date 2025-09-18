@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Videojuegos</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🎮 Tienda Gamming</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="ia.html">IA</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Aquí se cargarán los juegos -->
+    <div id="catalogo" class="contenedor-catalogo"></div>
+  </main>
+
+<footer>
+    Página creada por <strong>Elkin Aldana</strong> © 2025
+  </footer>
+
+  <script>
+    async function cargarVideojuegos() {
+      try {
+        const res = await fetch("http://127.0.0.1:8000/videojuegos");
+        const data = await res.json();
+        const contenedor = document.getElementById("catalogo");
+
+        contenedor.innerHTML = ""; // Limpia antes de cargar
+
+        data.forEach(juego => {
+          contenedor.innerHTML += `
+            <div class="card">
+              <img src="images/${juego.imagen}" alt="${juego.titulo}" />
+              <h3>${juego.titulo}</h3>
+              <p>${juego.descripcion}</p>
+              <a href="detalle.html?id=${juego.id}">Ver más</a>
+            </div>
+          `;
+        });
+      } catch (error) {
+        console.error("Error al cargar videojuegos:", error);
+      }
+    }
+
+    cargarVideojuegos();
+  </script>
+</body>
+</html>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
